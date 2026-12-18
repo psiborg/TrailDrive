@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION whenever any file below changes.
-const VERSION = 'trail-drive-1.2.0';
+const VERSION = 'trail-drive-1.3.0';
 const FILES = ['./', 'index.html', 'manifest.json', 'css/app.css', 'data/rigs.json', 'data/stages.json',
   ...['main', 'math', 'track', 'vehicle', 'world', 'scores', 'gl', 'terrain', 'models', 'render', 'cockpit', 'audio', 'input', 'ui'].map(f => `js/${f}.js`),
   ...['500-normal', '600-normal', '800-italic'].map(f => `libs/fonts/barlow-condensed-latin-${f}.woff2`),

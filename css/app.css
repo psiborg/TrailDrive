@@ -24,12 +24,13 @@ body.clean #view{image-rendering:auto}
 .prog{position:absolute;left:0;right:0;top:0;height:5px;background:#0006}.prog i{display:block;height:100%;width:0;background:var(--mark)}.prog em{position:absolute;top:0;height:5px;width:14px;background:#3f7bff;display:none}
 .cond{position:absolute;top:calc(66px + var(--t));left:calc(14px + var(--l));width:104px;height:7px;background:#0008;border:1px solid #0008}.cond i{display:block;height:100%;background:var(--bone)}
 .score{position:absolute;top:calc(78px + var(--t));left:calc(14px + var(--l));line-height:1.1}.score b{font-size:24px;display:block}#h-pop{color:var(--sign);font-weight:600;opacity:0;transition:opacity .2s}#h-pop.on{opacity:1}
+#h-shift{display:none;position:absolute;left:calc(14px + var(--l));bottom:calc(14px + var(--b));width:clamp(84px,22vmin,168px)}.shifter #h-shift{display:block}#h-shift rect{fill:#1b1f1ae6;stroke:var(--line);stroke-width:3}#h-shift path{fill:none;stroke:#0a0c09;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}#h-shift text{font:600 19px "Barlow Condensed","Arial Narrow",sans-serif;fill:var(--bone);text-anchor:middle;text-shadow:none}#h-shift text.on{fill:var(--sign)}#h-shift text.off{opacity:.3}#sh-knob circle{fill:var(--mark)}#sh-knob circle+circle{fill:#ff9c7c}
 #h-speed{display:none;position:absolute;right:calc(18px + var(--r));bottom:26px;text-align:right;line-height:.9}#h-speed b{font-size:64px;font-weight:800;font-style:italic;display:block}.ext #h-speed{display:block}
 #h-msg{position:absolute;left:50%;top:25%;transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;font:italic 800 clamp(26px,5.4vw,46px)/1 "Barlow Condensed","Arial Narrow",sans-serif;opacity:0;transition:opacity .25s}#h-msg.on{opacity:1}#h-msg small{display:block;font:600 20px/1.25 "Barlow Condensed","Arial Narrow",sans-serif;margin-top:6px}
 
 /* Menus sit over the live 3D scene */
 .screen{display:none;position:fixed;z-index:3}
-[data-screen=load] #s-load,[data-screen=title] #s-title,[data-screen=garage] #s-garage,[data-screen=trails] #s-trails,[data-screen=help] #s-help,[data-screen=opts] #s-opts,[data-screen=scores] #s-scores,[data-screen=pause] #s-pause,[data-screen=camp] #s-camp{display:flex}
+[data-screen=load] #s-load,[data-screen=title] #s-title,[data-screen=garage] #s-garage,[data-screen=trails] #s-trails,[data-screen=help] #s-help,[data-screen=opts] #s-opts,[data-screen=scores] #s-scores,[data-screen=pause] #s-pause,[data-screen=abort] #s-abort,[data-screen=camp] #s-camp{display:flex}
 #s-load{inset:0;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);text-align:center;padding:24px}
 #s-load h1{font-size:64px}
 #s-title{inset:0;flex-direction:column;justify-content:space-between;padding:calc(5vmin + var(--t)) calc(5vmin + var(--r)) calc(5vmin + var(--b)) calc(5vmin + var(--l))}
@@ -68,12 +69,14 @@ ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 @media(orientation:landscape){
   #touch{left:calc(12px + var(--l));right:calc(12px + var(--r));bottom:calc(10px + var(--b));height:112px}
   #t-steer{width:min(29vw,240px);height:84px;top:28px}.pedals{bottom:0}
-  .mid{right:0;display:grid;grid-template-columns:1fr 1fr;top:calc(-100dvh + 188px + var(--t) + var(--b))}
+  .mid .man{order:-1}.mid{right:0;display:grid;grid-template-columns:1fr 1fr;top:calc(-100dvh + 188px + var(--t) + var(--b))}
+  .touch #h-shift{bottom:calc(106px + var(--b))}
   .touch #h-msg{top:32%}.touch.ext #h-speed{left:50%;right:auto;transform:translateX(-50%);bottom:8px;text-align:center}
 }
 @media(orientation:portrait){
   .play.touch #stage{bottom:calc(232px + var(--b))}
   #touch{left:14px;right:14px;bottom:calc(14px + var(--b));height:204px}
+  .touch #h-shift{bottom:8px;left:8px}
   .mid{left:0;right:0;top:0;justify-content:space-between}.mid button{flex:1;padding:4px 2px}
   #t-steer{width:calc(100% - 196px);height:100px;top:80px}#t-steer{top:78px}.pedals{bottom:0;top:auto}.pedals button{width:84px;height:140px}
   .side{top:auto;left:0;right:0;width:100%;max-height:62%;border-radius:10px 10px 0 0}#s-help,#s-opts,#s-trails,#s-scores{max-height:88%}

@@ -1,18 +1,24 @@
 // Keyboard, touch and gamepad merged into one control state.
 import { clamp } from './math.js';
-const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'gas', KeyW: 'gas', ArrowDown: 'brake', KeyS: 'brake' };
-const TAPS = { KeyL: 'low', Space: 'low', KeyE: 'up', KeyQ: 'down', KeyC: 'cam', KeyV: 'wipe', KeyR: 'tow', KeyP: 'pause', Escape: 'pause', KeyM: 'mute' };
+// Layout follows the IBM PC version of Test Drive. One key can do two jobs (keypad diagonals).
+const KEYS = {
+  ArrowUp: ['gas'], ArrowDown: ['brake'], ArrowLeft: ['left'], ArrowRight: ['right'],
+  Numpad8: ['gas'], Numpad2: ['brake'], Numpad4: ['left'], Numpad6: ['right'],
+  Numpad9: ['gas', 'right'], Numpad7: ['gas', 'left'], Numpad3: ['brake', 'right'], Numpad1: ['brake', 'left']
+};
+const TAPS = { KeyA: 'up', KeyZ: 'down', KeyD: 'shifter', KeyP: 'pause', KeyM: 'mute', KeyV: 'cam', KeyW: 'wipe', KeyT: 'tow', Escape: 'abort', KeyL: 'low', Space: 'low' };
+const ANYTIME = ['pause', 'mute', 'abort']; // these also work while paused
 const PAD = { 0: 'low', 1: 'tow', 3: 'cam', 4: 'down', 5: 'up', 9: 'pause' };
 
 export class Input {
   constructor(onTap) {
-    this.k = {}; this.t = { steer: 0 }; this.steer = 0; this.pad = {}; this.onTap = onTap;
+    this.held = new Set(); this.t = { steer: 0 }; this.steer = 0; this.pad = {}; this.onTap = onTap;
     addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches?.('input')) return; const play = document.body.classList.contains('play');
-      if (KEYS[e.code] && play) { this.k[KEYS[e.code]] = 1; e.preventDefault(); }
-      else if (TAPS[e.code] && (play || ['pause', 'mute'].includes(TAPS[e.code]))) { if (!e.repeat) onTap(TAPS[e.code]); if (play) e.preventDefault(); }
+      if (KEYS[e.code] && play) { this.held.add(e.code); e.preventDefault(); }
+      else if (TAPS[e.code] && (play || ANYTIME.includes(TAPS[e.code]))) { if (!e.repeat) onTap(TAPS[e.code]); if (play) e.preventDefault(); }
     });
-    addEventListener('keyup', e => { if (KEYS[e.code]) this.k[KEYS[e.code]] = 0; });
+    addEventListener('keyup', e => { this.held.delete(e.code); });
     addEventListener('blur', () => this.clear());
     addEventListener('pointerdown', e => { if (e.pointerType === 'touch') document.body.classList.add('touch'); }, true);
     if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.body.classList.add('touch');
@@ -28,9 +34,10 @@ export class Input {
       b.addEventListener('contextmenu', e => e.preventDefault());
     }
   }
-  clear() { this.k = {}; this.t = { steer: 0 }; this.steer = 0; }
+  clear() { this.held.clear(); this.t = { steer: 0 }; this.steer = 0; }
   read(dt) {
-    let s = (this.k.right || 0) - (this.k.left || 0), gas = this.k.gas || this.t.gas || 0, brake = this.k.brake || this.t.brake || 0, an = null;
+    const on = a => [...this.held].some(c => KEYS[c].includes(a)) ? 1 : 0;
+    let s = on('right') - on('left'), gas = on('gas') || this.t.gas || 0, brake = on('brake') || this.t.brake || 0, an = null;
     if (this.t.steer) an = this.t.steer;
     const p = navigator.getGamepads ? [...navigator.getGamepads()].find(Boolean) : null;
     if (p) {

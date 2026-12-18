@@ -48,11 +48,20 @@ export class UI {
   }
   pop(n, why) { const p = $('h-pop'); p.textContent = `+${num(n)} ${why}`; p.classList.add('on'); this.pt = 1.6; }
   opts() {
-    const s = this.g.set, rows = [['Picture', 'gfx', [['Clean', 0], ['VGA', 1], ['EGA', 2]]], ['Gearbox', 'manual', [['Automatic', false], ['Manual', true]]], ['Units', 'mph', [['km/h', false], ['mph', true]]], ['Sound', 'sound', [['On', true], ['Off', false]]], ['Menu music', 'music', [['On', true], ['Off', false]]]];
+    const s = this.g.set, rows = [['Picture', 'gfx', [['Clean', 0], ['VGA', 1], ['EGA', 2]]], ['Gearbox', 'manual', [['Automatic', false], ['Manual', true]]], ['Shifter display (manual gearbox only)', 'shifter', [['On', true], ['Off', false]]], ['Units', 'mph', [['km/h', false], ['mph', true]]], ['Sound', 'sound', [['On', true], ['Off', false]]], ['Menu music', 'music', [['On', true], ['Off', false]]]];
     $('opts').replaceChildren(...rows.map(([n, k, v]) => el('div', { role: 'group', ariaLabel: n }, el('p', { textContent: n }), el('div', {}, ...v.map(([l, x]) => el('button', { textContent: l, ariaPressed: String(s[k] === x), onclick: () => { s[k] = x; this.g.apply(); this.opts(); } }))))));
   }
   msg(t, sub = '', hold = 1.8) { const m = $('h-msg'); m.replaceChildren(t, ...(sub ? [el('small', { textContent: sub })] : [])); m.classList.add('on'); this.mt = hold; }
+  // The lever moves through neutral, so a shift traces the gate like a real one.
+  lever(c, dt) {
+    const g = c.rev ? 6 : c.gear, tx = 30 + (g - 1 >> 1) * 42, ty = g % 2 ? 22 : 70, p = this.lv ||= { x: tx, y: ty }, go = (a, b, q) => a + Math.max(-q, Math.min(q, b - a));
+    let q = dt * 700; const slide = (k, to) => { const was = p[k]; p[k] = go(was, to, q); q -= Math.abs(p[k] - was); };
+    if (p.x !== tx) { slide('y', 46); if (p.y === 46) slide('x', tx); } if (p.x === tx) slide('y', ty);
+    $('sh-knob').setAttribute('transform', `translate(${p.x} ${p.y})`); const label = c.rev ? 'R' : String(c.gear);
+    if (this.sg !== label + c.low) { this.sg = label + c.low; for (const t of document.querySelectorAll('#h-shift text')) { t.classList.toggle('on', t.textContent === label); t.classList.toggle('off', c.low && '345'.includes(t.textContent)); } }
+  }
   hud(w, dt, g) {
+    if (g.set.manual && g.set.shifter) this.lever(w.car, dt);
     if (this.mt > 0 && (this.mt -= dt) <= 0) $('h-msg').classList.remove('on');
     if (this.pt > 0 && (this.pt -= dt) <= 0) $('h-pop').classList.remove('on');
     const put = (id, v) => { const e = $(id); if (e.textContent !== v) e.textContent = v; }, c = w.car, L = w.stage.length;

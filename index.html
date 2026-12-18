@@ -22,6 +22,9 @@
     <div class="right"><b id="h-left"></b><span id="h-tows"></span></div>
     <div class="cond"><i id="h-cond"></i></div>
     <div class="score"><b id="h-score">0</b><span id="h-pop"></span></div>
+    <svg id="h-shift" viewBox="0 0 144 92" aria-hidden="true"><rect x="1.5" y="1.5" width="141" height="89" rx="9"/><path d="M30 22v48M72 22v48M114 22v48M30 46h84"/>
+      <text x="13" y="27">1</text><text x="13" y="77">2</text><text x="55" y="27">3</text><text x="55" y="77">4</text><text x="97" y="27">5</text><text x="97" y="77">R</text>
+      <g id="sh-knob"><circle r="12"/><circle r="5" cx="-3" cy="-3"/></g></svg>
     <div id="h-speed"><b></b><span></span></div>
     <p id="h-msg" role="status"></p>
   </div>
@@ -63,13 +66,19 @@
     <header><button data-go="back" class="back">Back</button></header>
     <h2>How to drive</h2>
     <table><tbody>
-      <tr><th>Steer</th><td><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></td></tr>
-      <tr><th>Gas, brake</th><td><kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>S</kbd>. Hold brake when stopped to reverse.</td></tr>
+      <tr><th>Accelerate</th><td><kbd>↑</kbd></td></tr>
+      <tr><th>Brake</th><td><kbd>↓</kbd>. Hold when stopped to reverse.</td></tr>
+      <tr><th>Turn</th><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
+      <tr><th>Keypad</th><td><kbd>7</kbd> <kbd>9</kbd> turn left or right while accelerating, <kbd>1</kbd> <kbd>3</kbd> while braking</td></tr>
+      <tr><th>Shift gear</th><td><kbd>A</kbd> up, <kbd>Z</kbd> down (manual gearbox)</td></tr>
+      <tr><th>Shifter</th><td><kbd>D</kbd> shows or hides it</td></tr>
       <tr><th>Low range</th><td><kbd>L</kbd> or <kbd>Space</kbd></td></tr>
-      <tr><th>Shift (manual)</th><td><kbd>E</kbd> up, <kbd>Q</kbd> down</td></tr>
-      <tr><th>View, wipers</th><td><kbd>C</kbd>, <kbd>V</kbd></td></tr>
-      <tr><th>Call a tow</th><td><kbd>R</kbd>, costs 10 seconds and one tow</td></tr>
-      <tr><th>Pause, mute</th><td><kbd>P</kbd>, <kbd>M</kbd></td></tr>
+      <tr><th>View</th><td><kbd>V</kbd></td></tr>
+      <tr><th>Wipers</th><td><kbd>W</kbd></td></tr>
+      <tr><th>Call a tow</th><td><kbd>T</kbd>, costs 10 seconds and one tow</td></tr>
+      <tr><th>Pause</th><td><kbd>P</kbd> to pause and resume</td></tr>
+      <tr><th>Mute</th><td><kbd>M</kbd></td></tr>
+      <tr><th>Abort game</th><td><kbd>Esc</kbd>, then <kbd>Esc</kbd> again to confirm</td></tr>
     </tbody></table>
     <p>On a phone, drag the left pad to steer and use the pedals on the right. Gamepads work too.</p>
     <h3>Scoring</h3>
@@ -105,6 +114,8 @@
   </section>
 
   <section id="s-pause" class="screen card"><h2>Paused</h2><nav><button class="go" data-act="resume">Keep driving</button><button data-act="restart">Restart trail</button><button data-go="help">How to drive</button><button data-go="opts">Options</button><button data-act="quit">Quit to title</button></nav></section>
+
+  <section id="s-abort" class="screen card"><h2>Abort game?</h2><p>This drive ends and its score is not saved.</p><nav><button class="go" data-act="quit">Abort game</button><button data-act="resume">Keep driving</button></nav></section>
 
   <section id="s-camp" class="screen card"><h2 id="c-title"></h2><p id="c-quip"></p>
     <form id="c-entry" hidden onsubmit="return false"><label for="c-who" id="c-place"></label><input id="c-who" maxlength="3" placeholder="AAA" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your initials"></form>

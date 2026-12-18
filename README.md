@@ -21,14 +21,21 @@ To install it as an app on a phone, host the folder on any HTTPS site (GitHub Pa
 
 | | Keyboard | Touch | Gamepad |
 |---|---|---|---|
-| Steer | Left/Right or A/D | Left pad | Left stick |
-| Gas, brake | Up/Down or W/S | Pedals | Triggers |
+| Accelerate, brake | Up, Down | Pedals | Triggers |
+| Turn | Left, Right | Left pad | Left stick |
+| Turn while accelerating | Keypad 7, 9 | | |
+| Turn while braking | Keypad 1, 3 | | |
+| Shift gear (manual) | A up, Z down | + and - | Bumpers |
+| Show or hide the shifter | D | Options | Options |
 | Low range | L or Space | 4HI/4LO | A |
-| Shift (manual) | E up, Q down | + and - | Bumpers |
-| View | C | View | Y |
-| Tow | R | Tow | B |
-| Wipers | V | automatic | automatic |
-| Pause, mute | P, M | Pause | Start |
+| View | V | View | Y |
+| Wipers | W | automatic | automatic |
+| Call a tow | T | Tow | B |
+| Pause, resume | P | Pause | Start |
+| Mute | M | Options | Options |
+| Abort game | Esc, then Esc again | Pause, then Quit | Start, then Quit |
+
+Hold the brake when stopped to reverse. The keys follow the IBM PC version of Test Drive, plus low range.
 
 ## Scoring
 

@@ -14,7 +14,7 @@ const view = document.getElementById('view'), holder = document.getElementById('
 class Game {
   constructor(rigs, stages) {
     Object.assign(this, { rigs, stages, sound: new Sound(), cam: 0, run: null, fade: 0, count: 0 });
-    this.set = Object.assign({ rig: 0, paint: {}, best: {}, bestRun: 0, gfx: 1, manual: false, mph: false, sound: true, music: true, scores: {}, who: '' }, this.read());
+    this.set = Object.assign({ rig: 0, paint: {}, best: {}, bestRun: 0, gfx: 1, manual: false, shifter: true, mph: false, sound: true, music: true, scores: {}, who: '' }, this.read());
     if (!this.set.scores || typeof this.set.scores !== 'object') this.set.scores = {};
     this.set.rig = clamp(this.set.rig | 0, 0, rigs.length - 1);
     this.r = new Renderer(view); this.dash = new Cockpit(); this.input = new Input(k => this.tap(k)); this.ui = new UI(this);
@@ -22,7 +22,7 @@ class Game {
   }
   read() { try { return JSON.parse(localStorage.getItem(SAVE)) || {}; } catch { return {}; } }
   save() { try { localStorage.setItem(SAVE, JSON.stringify(this.set)); } catch { /* private mode: play on without saving */ } }
-  apply() { const s = this.set; this.sound.music = s.music; this.sound.mute(s.sound); this.r.mode = s.gfx; document.body.classList.toggle('clean', !s.gfx); document.body.classList.toggle('manual', s.manual); if (this.w) this.w.car.auto = !s.manual || this.w.demo; this.save(); }
+  apply() { const s = this.set; this.sound.music = s.music; this.sound.mute(s.sound); this.r.mode = s.gfx; document.body.classList.toggle('clean', !s.gfx); document.body.classList.toggle('manual', s.manual); document.body.classList.toggle('shifter', s.manual && s.shifter); if (this.w) this.w.car.auto = !s.manual || this.w.demo; this.save(); }
   get spec() { return this.rigs[this.set.rig]; } get color() { return this.spec.colors[this.set.paint[this.spec.id] || 0]; }
 
   load(i, opt) { this.si = i; this.w = new World(this.stages[i], this.spec, { auto: !this.set.manual || opt?.demo, ...opt }); this.r.load(this.w, this.color); this.dash.reset(); this.eye = null; this.fade = 0; this.input.clear(); this.r.warm(1e4); }
@@ -40,10 +40,13 @@ class Game {
   tap(k) {
     const w = this.w; if (k === 'mute') { this.set.sound = !this.set.sound; this.apply(); return; }
     if (!this.playing) return; this.sound.start();
-    if (k === 'pause') { if (this.ui.screen === 'play') { this.paused = true; this.input.clear(); this.ui.show('pause'); } else if (this.ui.screen === 'pause') this.act('resume'); return; }
+    if (k === 'pause') { if (this.ui.screen === 'play') { this.paused = true; this.input.clear(); this.ui.show('pause'); } else if (['pause', 'abort'].includes(this.ui.screen)) this.act('resume'); return; }
+    // First press asks, second press (or Enter) aborts, so a stray Esc cannot end a full run.
+    if (k === 'abort') { if (this.ui.screen === 'play') { this.paused = true; this.input.clear(); this.ui.show('abort'); } else if (['pause', 'abort'].includes(this.ui.screen)) this.act('quit'); return; }
     if (this.paused) return; const c = w.car;
     if (k === 'low') { if (Math.abs(c.v) > 11 && !c.low) { this.ui.msg('Too fast for low range', '', 1.1); return; } c.low = !c.low; c.gear = c.low ? 1 : 2; this.sound.event({ type: 'low' }); }
     if (k === 'cam') { this.set.cam = this.cam = (this.cam + 1) % 3; this.eye = null; this.save(); } if (k === 'wipe') this.dash.wiper();
+    if (k === 'shifter') { if (!this.set.manual) { this.ui.msg('Automatic gearbox', 'The shifter needs the manual gearbox', 1.6); return; } this.set.shifter = !this.set.shifter; this.apply(); }
     if (k === 'tow' && w.state === 'run') { w.state = 'crash'; w.crash = .4; w.why = 'Called a tow'; w.chase = null; }
     if ((k === 'up' || k === 'down') && this.set.manual && c.setGear(c.gear + (k === 'up' ? 1 : -1))) this.sound.event({ type: 'shift' });
   }
@@ -53,7 +56,7 @@ class Game {
     for (const e of w.events.splice(0)) {
       this.sound.event(e); if (!this.playing) continue;
       if (e.type === 'crash') u.msg(e.why, 'Tow on its way: 10 seconds', 2.4); if (e.type === 'hit' && e.a > 6) u.msg(e.why, `Condition ${Math.round(w.cond)}%`, 1.1);
-      if (e.type === 'siren') u.msg('Ranger on your tail', `The limit was ${lim}`, 2.2); if (e.type === 'ticket') u.msg('Busted', 'Ticket: 20 seconds', 2.4); if (e.type === 'stuck') u.msg('Stuck?', document.body.classList.contains('touch') ? 'Try 4LO or reverse, or tap Tow' : 'Try low range (L) or reverse, or press R for a tow', 3); if (e.type === 'evaded') u.msg('Lost him', '', 1.6); if (e.type === 'land' && e.air > .7) u.msg(`${e.air.toFixed(1)} s of air`, '', 1.2);
+      if (e.type === 'siren') u.msg('Ranger on your tail', `The limit was ${lim}`, 2.2); if (e.type === 'ticket') u.msg('Busted', 'Ticket: 20 seconds', 2.4); if (e.type === 'stuck') u.msg('Stuck?', document.body.classList.contains('touch') ? 'Try 4LO or reverse, or tap Tow' : 'Try low range (L) or reverse, or press T for a tow', 3); if (e.type === 'evaded') u.msg('Lost him', '', 1.6); if (e.type === 'land' && e.air > .7) u.msg(`${e.air.toFixed(1)} s of air`, '', 1.2);
       if (e.type === 'points') u.pop(e.n, e.why);
       if (e.type === 'done') this.finish(); if (e.type === 'over') { const place = this.rank(w, true); setTimeout(() => this.playing && this.w === w && u.results(w, this.run, false, place), 600); }
     }
