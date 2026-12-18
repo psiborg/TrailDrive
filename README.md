@@ -43,7 +43,7 @@ Points come from distance, time, air, near misses, rangers and the state of the 
 
 ## Layout
 
-    index.html, manifest.json, sw.js
+    index.html, manifest.json, sw.js, LICENSE
     start.bat, start.sh, serve.py: run it locally
     data/    rigs.json and stages.json: all vehicle and trail tuning
     css/     app.css
@@ -51,4 +51,10 @@ Points come from distance, time, air, near misses, rangers and the state of the 
     icons/   app icons
     libs/    fonts (Barlow Condensed, SIL Open Font License)
 
-After changing any file, bump `VERSION` in `sw.js` so installed copies update.
+After changing any file, bump the number in `js/version.js`. The About screen shows it, and installed copies use it to update.
+
+## License
+
+Apache License 2.0, see `LICENSE`. The Barlow Condensed fonts in `libs/fonts` are under the SIL Open Font License, see `libs/fonts/OFL.txt`.
+
+Project page: <https://github.com/psiborg/TrailDrive>

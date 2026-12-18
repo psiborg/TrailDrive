@@ -42,7 +42,7 @@
   <section id="s-title" class="screen">
     <h1>Trail Drive</h1>
     <p class="lead">Three 4x4s, five trails, one clock. Bring it back in one piece.</p>
-    <nav><button class="go" data-go="garage">Choose your rig</button><button data-go="scores">High scores</button><button data-go="help">How to drive</button><button data-go="opts">Options</button><button id="install" hidden>Install</button></nav>
+    <nav><button class="go" data-go="garage">Choose your rig</button><button data-go="scores">High scores</button><button data-go="help">How to drive</button><button data-go="opts">Options</button><button data-go="about">About</button><button id="install" hidden>Install</button></nav>
   </section>
 
   <section id="s-garage" class="screen side">
@@ -113,6 +113,15 @@
     <div id="opts"></div>
   </section>
 
+  <section id="s-about" class="screen card">
+    <div class="app"><img src="icons/icon-192.png" width="96" height="96" alt="Trail Drive icon"><div><h2>Trail Drive</h2><p>Version <span id="a-version"></span></p></div></div>
+    <dl class="one">
+      <div><dt>Project</dt><dd><a href="https://github.com/psiborg/TrailDrive" target="_blank" rel="noopener">github.com/psiborg/TrailDrive</a></dd></div>
+      <div><dt>License</dt><dd><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a></dd></div>
+    </dl>
+    <nav><button data-go="back">Back</button></nav>
+  </section>
+
   <section id="s-pause" class="screen card"><h2>Paused</h2><nav><button class="go" data-act="resume">Keep driving</button><button data-act="restart">Restart trail</button><button data-go="help">How to drive</button><button data-go="opts">Options</button><button data-act="quit">Quit to title</button></nav></section>
 
   <section id="s-abort" class="screen card"><h2>Abort game?</h2><p>This drive ends and its score is not saved.</p><nav><button class="go" data-act="quit">Abort game</button><button data-act="resume">Keep driving</button></nav></section>
@@ -121,6 +130,7 @@
     <form id="c-entry" hidden onsubmit="return false"><label for="c-who" id="c-place"></label><input id="c-who" maxlength="3" placeholder="AAA" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your initials"></form>
     <p class="big"><b id="c-score"></b><span id="c-unit"></span></p><dl id="c-points"></dl><dl id="c-stats"></dl><nav id="c-nav"></nav></section>
 </main>
+<script src="js/version.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

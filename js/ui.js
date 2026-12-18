@@ -9,17 +9,17 @@ const QUIPS = { Gold: ['The mountain never saw you coming.', 'Somebody check tha
 
 export class UI {
   constructor(game) {
-    this.g = game; this.back = 'title';
+    this.g = game; this.back = 'title'; $('a-version').textContent = self.APP_VERSION;
     document.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return; game.sound.start(); if (!b.closest('#touch')) game.sound.event({ type: 'ui' });
       if (b.dataset.go) this.show(b.dataset.go === 'back' ? this.back : b.dataset.go); if (b.dataset.act) game.act(b.dataset.act);
     });
-    addEventListener('keydown', e => { if (e.code === 'Escape' && ['help', 'opts', 'scores'].includes(this.screen)) this.show(this.back); else if (this.screen === 'garage' && e.code === 'ArrowRight') game.pickRig(1); else if (this.screen === 'garage' && e.code === 'ArrowLeft') game.pickRig(-1); });
+    addEventListener('keydown', e => { if (e.code === 'Escape' && ['help', 'opts', 'scores', 'about'].includes(this.screen)) this.show(this.back); else if (this.screen === 'garage' && e.code === 'ArrowRight') game.pickRig(1); else if (this.screen === 'garage' && e.code === 'ArrowLeft') game.pickRig(-1); });
     $('g-prev').onclick = () => game.pickRig(-1); $('g-next').onclick = () => game.pickRig(1); $('full-run').onclick = () => game.begin(0, true);
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); this.prompt = e; $('install').hidden = false; }); $('install').onclick = async () => { $('install').hidden = true; await this.prompt?.prompt(); };
   }
   show(s) {
-    if (['help', 'opts', 'scores'].includes(s) && ['title', 'pause', 'camp'].includes(this.screen)) this.back = this.screen;
+    if (['help', 'opts', 'scores', 'about'].includes(s) && ['title', 'pause', 'camp'].includes(this.screen)) this.back = this.screen;
     this.screen = s; document.body.dataset.screen = s; document.body.classList.toggle('play', s === 'play');
     if (s === 'garage') this.garage(); if (s === 'trails') this.trails(); if (s === 'opts') this.opts(); if (s === 'scores') this.scores(); if (s === 'pause') document.querySelector('[data-act=restart]').textContent = this.g.run ? `Restart trail (costs ${num(POINTS.restart)} points)` : 'Restart trail'; this.g.onScreen(s);
     (document.querySelector(`#s-${s} .go`) || document.querySelector(`#s-${s} button`))?.focus({ preventScroll: true }); const p = $('s-' + s); if (p) p.scrollTop = 0;

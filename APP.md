@@ -4,6 +4,7 @@
 |---|---|
 | `main.js` | Game state, cameras, frame loop |
 | `world.js` | One stage in play: obstacles, traffic, rangers, damage, clock. Also `bot()`, which drives the title screen |
+| `version.js` | Version number, shared by the About screen and `sw.js` |
 | `scores.js` | Point values, finish bonuses, top-ten tables |
 | `vehicle.js` | Physics: engine, gears, grip, four-wheel suspension |
 | `track.js` | Seeded trail centre line and the ground height function |
