@@ -1,0 +1,24 @@
+[
+ {"id":"proving-yard","name":"Proving Yard","kind":"Obstacle course","note":"Eight skills on open ground: steering, speed, slopes, mud and water.","length":720,"seed":5,"twist":0.2,"grade":0,"climb":0,"wall":6,"drop":0,"canyon":1,"width":6.4,"hills":7,"mu":0.80,"par":400,"traffic":0,"trap":0,"feat":{},"props":{"pine":1.2,"bush":0.8},"weather":"none","night":0,
+  "pal":{"top":"#3a7fc4","hor":"#e6e4cf","sun":"#fff2d2","ga":"#7d8f45","gb":"#99a253","rock":"#8f877b","trail":"#b98b5c","rut":"#8a6341","mtn":"#7893a0","cloud":"#ffffff"},"sunDir":[0.45,0.6,-0.35],
+  "stations":[
+   {"type":"slalom","name":"Slalom","s":44,"end":140,"max":40,"tip":"Drive through every pair of cones. Look at the next gate, not the one you are in."},
+   {"type":"whoops","name":"Washboard","s":165,"end":210,"max":25,"tip":"Hold a steady crawl. Too fast and the tyres leave the ground."},
+   {"type":"twist","name":"Axle twister","s":235,"end":270,"max":18,"tip":"Go slowly so each wheel can drop into its hole before the next one climbs."},
+   {"type":"hill","name":"Hill climb","s":300,"end":356,"max":25,"height":7,"low":true,"tip":"Steady gas going up. Over the top, lift off and let low range hold you back."},
+   {"type":"bank","name":"Side slope","s":390,"end":432,"max":22,"tip":"The ground falls away to one side. Steer gently uphill and never turn sharply."},
+   {"type":"mud","name":"Mud pit","s":465,"end":512,"low":true,"tip":"Pick low range before you go in, then keep the gas on until you are out."},
+   {"type":"ford","name":"Water crossing","s":548,"end":568,"max":18,"tip":"Enter slowly and push a small wave ahead of you. Do not stop in the middle."},
+   {"type":"stop","name":"Emergency stop","s":600,"end":676,"min":40,"tip":"Get up to speed, then stop inside the cones."}
+  ]},
+ {"id":"boulder-gulch","name":"Boulder Gulch","kind":"Rock crawling","note":"Six rock sections at walking pace. Low range all the way.","length":470,"seed":21,"twist":0.2,"grade":0,"climb":0.02,"wall":26,"drop":0,"canyon":1,"width":4.0,"hills":10,"mu":0.86,"par":400,"traffic":0,"trap":0,"feat":{},"props":{"cactus":0.4,"bush":0.5,"rock":0.6},"weather":"none","night":0,"startLow":true,
+  "pal":{"top":"#3d7fc2","hor":"#f2dcb8","sun":"#ffe6b4","ga":"#c08650","gb":"#cf9a5e","rock":"#a65f3c","trail":"#d8ab74","rut":"#b07f50","mtn":"#b0684a","cloud":"#fff1dc"},"sunDir":[-0.45,0.65,-0.3],
+  "stations":[
+   {"type":"garden","name":"Rock garden","s":40,"end":72,"max":12,"low":true,"tip":"Low range and light gas. Feel each tyre climb and come down."},
+   {"type":"gully","name":"Straddle the gully","s":102,"end":134,"max":12,"low":true,"tip":"Keep one wheel on each side of the trench. Line up early and make tiny corrections."},
+   {"type":"ledge","name":"Ledges","s":164,"end":208,"max":12,"low":true,"tip":"Meet each step square on. Ease the front up, then bring the rear wheels after it."},
+   {"type":"boulders","name":"Boulder field","s":238,"end":276,"max":10,"low":true,"tip":"Put a tyre on top of the tall rocks. Straddle them and they hit your belly."},
+   {"type":"slab","name":"Off-camber slab","s":306,"end":344,"max":10,"low":true,"tip":"Watch the tilt gauge. If it goes red, stop and steer downhill."},
+   {"type":"hill","name":"The staircase","s":376,"end":430,"max":14,"low":true,"height":9,"rocky":true,"tip":"Pick a line and keep moving. If you stall, back straight down and try again."}
+  ]}
+]

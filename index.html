@@ -26,6 +26,7 @@
       <text x="13" y="27">1</text><text x="13" y="77">2</text><text x="55" y="27">3</text><text x="55" y="77">4</text><text x="97" y="27">5</text><text x="97" y="77">R</text>
       <g id="sh-knob"><circle r="12"/><circle r="5" cx="-3" cy="-3"/></g></svg>
     <div id="h-speed"><b></b><span></span></div>
+    <div id="h-coach"><p><b id="co-name"></b><span id="co-stars"></span></p><p id="co-tip"></p><p id="co-rule"></p></div>
     <p id="h-msg" role="status"></p>
   </div>
 </div>
@@ -42,7 +43,7 @@
   <section id="s-title" class="screen">
     <h1>Trail Drive</h1>
     <p class="lead">Three 4x4s, five trails, one clock. Bring it back in one piece.</p>
-    <nav><button class="go" data-go="garage">Choose your rig</button><button data-go="scores">High scores</button><button data-go="help">How to drive</button><button data-go="opts">Options</button><button data-go="about">About</button><button id="install" hidden>Install</button></nav>
+    <nav><button class="go" data-go="garage">Choose your rig</button><button data-go="training">Training</button><button data-go="scores">High scores</button><button data-go="help">How to drive</button><button data-go="opts">Options</button><button data-go="about">About</button><button id="install" hidden>Install</button></nav>
   </section>
 
   <section id="s-garage" class="screen side">
@@ -54,6 +55,15 @@
     <div id="g-paint" role="group" aria-label="Paint"></div>
     <button class="go" data-go="trails">Take it out</button>
   </section>
+
+  <section id="s-training" class="screen side">
+    <header><button data-go="title" class="back">Back</button><button data-go="garage">Change rig</button></header>
+    <h2>Training</h2>
+    <p><span id="t-rig"></span> Each station starts with three stars, and you lose one for each kind of mistake. Retries are free.</p>
+    <div id="t-list"></div>
+  </section>
+
+  <section id="s-report" class="screen card"><h2 id="r-title"></h2><p id="r-sum"></p><ul id="r-list"></ul><nav id="r-nav"><button class="go" data-act="restart">Drive it again</button><button data-act="train">Training</button><button data-act="quit">Title</button></nav></section>
 
   <section id="s-trails" class="screen side">
     <header><button data-go="garage" class="back">Back</button></header>
@@ -90,6 +100,7 @@
       <tr><th>Rangers</th><td>300 for passing under the limit, 1,000 for losing one</td></tr>
       <tr><th>At camp</th><td>20 per 1% condition, and 1,000 for using no tows</td></tr>
     </tbody></table>
+    <p>New to this? Training on the title screen teaches each skill one at a time, with no clock.</p>
     <h3>Tips</h3>
     <ul>
       <li>Low range digs you out of mud and sand, but tops out near 40 km/h.</li>

@@ -1,6 +1,6 @@
 // Streams square chunks of ground around the camera, finer up close.
 import { smooth } from './math.js';
-const SIZE = 32, VIEW = 400, LODS = [[1, 46], [2, 110], [4, 210], [8, 1e9]];
+const SIZE = 32, VIEW = 400, LODS = [[.5, 0], [1, 46], [2, 110], [4, 210], [8, 1e9]];
 const indexCache = new WeakMap();
 
 export class Terrain {
@@ -17,7 +17,7 @@ export class Terrain {
       const x = cx * SIZE + ci * cell, z = cz * SIZE + cj * cell, h = T.height(x, z, o), s = o.s;
       lo = Math.min(lo, h); hi = Math.max(hi, h);
       const fd = T.at(T.ford, s);
-      v[k] = x; v[k + 1] = h - (skirt ? .4 + cell * .7 : 0); v[k + 2] = z; v[k + 3] = s; v[k + 4] = o.d; v[k + 5] = o.hw; v[k + 6] = 0;
+      v[k] = x; v[k + 1] = h - (skirt ? .4 + cell * .7 : 0); v[k + 2] = z; v[k + 3] = s; v[k + 4] = o.d; v[k + 5] = o.hw; v[k + 6] = T.rock(s, o.d, o.hw);
       v[k + 7] = T.at(T.mud, s); v[k + 8] = T.at(T.sand, s); v[k + 9] = T.at(T.ice, s); v[k + 10] = fd; k += 11;
     }
     const m = this.gl.mesh(v, [3, 4, 4], this.index(n)); m.c = [(cx + .5) * SIZE, (lo + hi) / 2, (cz + .5) * SIZE]; m.r = Math.hypot(SIZE * .71, (hi - lo) / 2 + 3); return m;
@@ -32,7 +32,8 @@ export class Terrain {
         const cx = c0 + i, cz = c1 + j, mx = (cx + .5) * SIZE, mz = (cz + .5) * SIZE, d = Math.hypot(mx - x, mz - z); if (d > VIEW) continue;
         const id = cx + ',' + cz; let e = this.map.get(id);
         if (!e) { if (d > 60 && Math.abs(this.track.nearest(mx, mz, o).d) > 215) continue; this.map.set(id, e = { cx, cz, lod: -1, m: null }); }
-        e.d = d; let l = 0; while (Math.max(0, d - SIZE * .7) > LODS[l][1]) l++; e.need = l; if (e.lod !== l) this.want.push(e);
+        // Training rocks need half-metre detail right around the rig.
+        e.d = d; let l = this.track.st.stations && d < 34 ? 0 : 1; while (l && Math.max(0, d - SIZE * .7) > LODS[l][1]) l++; e.need = l; if (e.lod !== l) this.want.push(e);
       }
       this.want.sort((a, b) => a.d - b.d);
       for (const [id, e] of this.map) if (Math.hypot((e.cx + .5) * SIZE - x, (e.cz + .5) * SIZE - z) > VIEW + 70) { if (e.m) this.gl.free(e.m); this.map.delete(id); e.dead = true; }

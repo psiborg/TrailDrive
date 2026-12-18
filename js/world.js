@@ -20,6 +20,7 @@ export class World {
   populate(R) {
     const T = this.track, o = {}, st = this.stage; this.props = []; this.solid = []; this.traffic = []; this.traps = [];
     const add = (kind, s, d, sc) => { const p = T.point(s, d); const h = T.height(p.x, p.z, o); const q = { kind, x: p.x, z: p.z, y: h, s: o.s, d: o.d, sc, yaw: R() * 6.28, tint: .82 + R() * .3 }; this.props.push(q); return q; };
+    const course = !!st.stations;
     for (const [kind, dens] of Object.entries(st.props)) {
       for (let i = 0; i < dens * st.length * 1.15; i++) {
         const s = -80 + R() * (st.length + 400), sg = R() < .5 ? -1 : 1, d = sg * (T.at(T.hw, s) + 3.2 + R() ** 1.7 * 95);
@@ -36,10 +37,11 @@ export class World {
     for (const f of T.features) if (f.type === 'rocks') for (let s = f.s - f.len / 2; s < f.s + f.len / 2; s += 9) {
       const gap = (R() * 2 - 1) * 2; for (let k = 0; k < 3; k++) { const d = (R() * 2 - 1) * 4; if (Math.abs(d - gap) > 2) boulder(s + R() * 5, d, .28 + R() * .4); }
     }
-    for (let s = 170; s < st.length - 60; s += 70 + R() * 90) if (T.at(T.ford, s) === 0) boulder(s, (R() < .5 ? -1 : 1) * (1.9 + R() * 1.6), .55 + R() * .5);
+    if (!course) for (let s = 170; s < st.length - 60; s += 70 + R() * 90) if (T.at(T.ford, s) === 0) boulder(s, (R() < .5 ? -1 : 1) * (1.9 + R() * 1.6), .55 + R() * .5);
     for (let s = 0; s <= st.length; s += 40) for (const g of [-1, 1]) if (T.at(T.ford, s) === 0) add('post', s, g * (T.at(T.hw, s) + .7), 1).yaw = T.at(T.th, s);
     for (const s of [0, st.length]) { const q = add('gate', s, 0, 1); q.yaw = T.at(T.th, s); q.tint = 1; }
-    for (const f of T.features) if (f.type !== 'crest') { const q = add('sign', f.s - f.len / 2 - 26, T.at(T.hw, f.s) + .9, 1); q.yaw = T.at(T.th, q.s); q.tint = 1; q.label = f.type; }
+    for (const f of T.features) if (f.type !== 'crest' && !course) { const q = add('sign', f.s - f.len / 2 - 26, T.at(T.hw, f.s) + .9, 1); q.yaw = T.at(T.th, q.s); q.tint = 1; q.label = f.type; }
+    this.dress?.(add);
     this.props.sort((a, b) => a.s - b.s); this.solid.sort((a, b) => a.s - b.s);
     for (let i = 0; i < st.traffic; i++) {
       const s = 260 + (i + R() * .6) * (st.length - 200) / st.traffic, same = R() < .3;

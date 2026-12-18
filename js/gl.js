@@ -35,6 +35,7 @@ void main(){
   mud = mix(mud, uFog * .62, pud * .55); t = mix(t, mud, vM.x);
   t = mix(t, uTrail * vec3(1.14, 1.12, 1.05) * (.92 + .12 * sin(s * 2.6 + sin(d) * 2.)), vM.y * .85);
   t = mix(t, vec3(.60, .78, .90) * (.86 + .3 * vn(vec2(s * .5, d * 1.5))), vM.z * .85);
+  t = mix(t, uRock * (.50 + .52 * vn(vP.xz * 2.6)) * (1. + fine * .24 * near), vT.w);
   c = mix(c, t, on);
   c = mix(c, uRut * .6, vM.w * .8);
   o = vec4(fogged(light(c, vP, n), vP), 1.);

@@ -13,7 +13,8 @@ export class Track {
     const A = () => new Float32Array(n);
     Object.assign(this, { px: A(), pz: A(), py: A(), th: A(), side: A(), hw: A(), whoops: A(), rocks: A(), mud: A(), ford: A(), sand: A(), ice: A(), crest: A() });
     this.length = st.length;
-    this.placeFeatures(R);
+    Object.assign(this, { bank: A(), twist: A(), gully: A(), stony: A(), domes: [], ledges: [] });
+    if (st.stations) this.placeStations(R); else this.placeFeatures(R);
 
     // Side profile: + means rock wall on the right and a drop on the left.
     let s = -PRE, sign = R() < .5 ? -1 : 1;
@@ -42,7 +43,7 @@ export class Track {
       this.hw[i] = st.width + .5 * Math.sin(q / 60 + ph[5]);
       x += Math.sin(th) * STEP; z += Math.cos(th) * STEP; y += g * STEP;
     }
-    for (let i = 0; i < n; i++) this.py[i] += this.crest[i];
+    for (let i = 0; i < n; i++) this.py[i] += this.crest[i] + (this.hill ? this.hill[i] : 0);
     this.zi = new Int32Array(Math.ceil((z + 8) / 4) + 2);
     for (let k = 0, i = 0; k < this.zi.length; k++) { while (i < n - 1 && this.pz[i] < k * 4) i++; this.zi[k] = i; }
     for (const f of this.features) if (f.type === 'ford') f.level = this.at(this.py, f.s) - .12;
@@ -69,6 +70,43 @@ export class Track {
     });
   }
 
+  // Training courses list their obstacles in order instead of scattering them.
+  placeStations(R) {
+    this.features = []; this.hill = new Float32Array(this.n);
+    for (const t of this.st.stations) {
+      const s = (t.s + t.end) / 2, len = t.end - t.s, f = { type: t.type, s, len }; this.features.push(f);
+      const mask = { whoops: 'whoops', mud: 'mud', ford: 'ford', twist: 'twist', bank: 'bank', slab: 'bank', gully: 'gully' }[t.type];
+      for (let i = this.ix(t.s - 12); i < this.ix(t.end + 12); i++) {
+        const q = i * STEP - PRE, e = Math.abs(q - s) / (len / 2);
+        if (mask) this[mask][i] = 1 - smooth(t.type === 'ford' ? .72 : .6, 1, e);
+        if (t.type === 'hill') this.hill[i] = t.height * smooth(t.s, t.s + len * .42, q) * (1 - smooth(t.end - len * .42, t.end, q));
+        if (['garden', 'boulders', 'slab', 'ledge', 'gully'].includes(t.type) || t.rocky) this.stony[i] = 1 - smooth(.9, 1.05, e);
+      }
+      const dome = (a, d, r, h) => this.domes.push({ s: a, d, r, h });
+      if (t.type === 'garden') for (let a = t.s + 3; a < t.end - 3; a += 1.7) dome(a + R(), (R() * 2 - 1) * 2.7, .9 + R() * .5, .15 + R() * .13);
+      if (t.type === 'boulders') for (let a = t.s + 4, k = 0; a < t.end - 4; a += 5.4, k++) { const c = (R() - .5) * 1.1; dome(a, c, 1.25 + R() * .25, .46 + R() * .08); dome(a + 1 + R(), c + (k % 2 ? 2.1 : -2.1), 1.2, .28 + R() * .1); dome(a + 2.8, (R() * 2 - 1) * 2.4, .95, .2 + R() * .08); }
+      if (t.type === 'slab') for (let a = t.s + 9; a < t.end - 9; a += 4) dome(a + R() * 2, (R() * 2 - 1) * 2, 1, .16 + R() * .1);
+      if (t.rocky) for (let a = t.s + 5; a < t.end - 5; a += 2.6) dome(a + R() * 1.5, (R() * 2 - 1) * 2.4, 1 + R() * .3, .14 + R() * .12);
+      if (t.type === 'ledge') this.ledges.push({ s: t.s + 5, gap: 7, n: 3, h: .27, end: t.end });
+    }
+  }
+
+  // Extra ground shape on training courses.
+  shape(s, d, hw) {
+    let h = 0; const c = clamp(d, -hw - 1.5, hw + 1.5);
+    h += this.at(this.bank, s) * c * .34 + this.at(this.twist, s) * .24 * Math.sin(s * 1.12) * clamp(d / .8, -1, 1) - this.at(this.gully, s) * .5 * (1 - smooth(.2, .5, Math.abs(d)));
+    for (const l of this.ledges) if (s > l.s - 1 && s < l.end) { let u = 0; for (let i = 0; i < l.n; i++) u += smooth(l.s + i * l.gap, l.s + i * l.gap + .7, s); h += u * l.h * (1 - smooth(l.s + l.n * l.gap, l.end, s)); }
+    for (const o of this.domes) { const u = s - o.s, v = d - o.d, q = (u * u + v * v) / (o.r * o.r); if (q < 1) h += o.h * (1 - q) * (1 - q) * (1 + .6 * q); }
+    return h;
+  }
+
+  // How rocky the ground should look, 0 to 1.
+  rock(s, d, hw) {
+    if (!this.st.stations) return 0; let m = 0;
+    for (const o of this.domes) { const u = s - o.s, v = d - o.d, q = (u * u + v * v) / (o.r * o.r); if (q < 1.1) m = 1; }
+    return Math.max(m, this.at(this.stony, s) * .45) * (Math.abs(d) < hw + 1.5 ? 1 : 0);
+  }
+
   // Nearest trail point. A hint (previous s) makes it cheap for vehicles.
   nearest(x, z, out, hint) {
     const { px, pz, n } = this; let b = 0, bd = 1e12;
@@ -92,7 +130,7 @@ export class Track {
   height(x, z, o, hint) {
     this.nearest(x, z, o, hint);
     const { st, noise } = this, { s, d } = o, a = Math.abs(d), hw = this.at(this.hw, s), e = Math.max(0, a - hw - 1.5);
-    const ford = this.at(this.ford, s) * (1 - smooth(13, 28, a)), k = this.at(this.side, s) * Math.sign(d) * (1 - ford);
+    const ford = this.at(this.ford, s) * (1 - smooth(13, 28, a)), k = (st.canyon || this.at(this.side, s) * Math.sign(d)) * (1 - ford);
     let h = this.at(this.py, s);
     const on = 1 - smooth(hw, hw + 4, a);
     if (e > 0) {
@@ -106,6 +144,7 @@ export class Track {
     if (on > 0) {
       h += on * (this.at(this.whoops, s) * .26 * Math.sin(s * .86) + this.at(this.rocks, s) * .17 * (noise(x * .7, z * .7) + noise(x * 1.1 + 40, z * 1.1)) - this.at(this.mud, s) * .22);
     }
+    if (st.stations) h += this.shape(s, d, hw);
     if (ford > 0) h = lerp(h, this.at(this.py, s) - .78 + .12 * noise(x * .3, z * .3), ford);
     o.h = h; o.hw = hw; o.k = k;
     return h;

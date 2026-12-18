@@ -44,7 +44,7 @@ export class Renderer {
   // Static props near the camera go into instance buffers; refreshed every few metres.
   fillProps(s) {
     const k = Math.round(s / 10); if (k === this.ps) return; this.ps = k; const by = {};
-    for (const q of this.world.props) { if (q.s < s - 70) continue; if (q.s > s + 360) break; if ((q.kind === 'bush' || q.kind === 'post') && q.s > s + 190) continue; (by[q.kind] ||= []).push(q); }
+    for (const q of this.world.props) { if (q.s < s - 70) continue; if (q.s > s + 360) break; if (q.gone) continue; if ((q.kind === 'bush' || q.kind === 'post') && q.s > s + 190) continue; (by[q.kind] ||= []).push(q); }
     for (const kind in this.mesh) { if (kind === 'puff' || kind === 'shadow') continue; const L = by[kind] || [], a = new Float32Array(L.length * 8), t = this.tint[kind] || [1, 1, 1]; L.forEach((q, i) => a.set([q.x, q.y, q.z, q.yaw, q.sc, t[0] * q.tint, t[1] * q.tint, t[2] * q.tint], i * 8)); this.gl.fill(this.mesh[kind], a, L.length); }
   }
 

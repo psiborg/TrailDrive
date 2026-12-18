@@ -47,6 +47,14 @@ export class Vehicle {
     T.surface(o.s, o.d, sf); this.kind = sf.kind;
     const water = T.water(o.s), depth = Math.max(0, water - (g[0] + g[1] + g[2] + g[3]) / 4); this.wet = depth;
 
+    // Underbody on rock: lifts the rig a little and drags it.
+    this.scrape = 0;
+    if (T.st.stations) for (const k of [-.3, 0, .3]) {
+      const lz = c.base * k, ex = T.height(this.x + sy * lz, this.z + cy * lz, o, this.hint) - (this.y + this.pitch * lz + c.clear);
+      if (ex > this.scrape) this.scrape = ex;
+    }
+    if (this.scrape > 0) this.vy += Math.min(6, this.scrape * 60) * dt;
+
     const n = load / 4, slope = (g[0] + g[1] - g[2] - g[3]) / 2 / c.base, bank = (g[1] + g[3] - g[0] - g[2]) / 2 / c.track;
     let mu = sf.mu * c.grip * n, roll = sf.roll;
     if (this.low) { mu *= 1.16; if (sf.kind === 'mud' || sf.kind === 'sand') { mu *= 1.12; roll *= .6; } }
@@ -76,8 +84,12 @@ export class Vehicle {
     if (wheelRpm > c.redline || rev && v < -5.5) F = 0;
     if (!gas && av > 1) F -= Math.sign(v) * .10 * ratio / 4;
     const grip = mu * G; this.spin = clamp(Math.abs(F) / (grip + .1) - 1, 0, 1.6); F = clamp(F, -grip, grip);
-    let acc = F - G * slope / Math.sqrt(1 + slope * slope) * Math.min(1, n * 1.5);
-    const hold = (brake * grip * .95) + roll * G * n * (1 + av * .035) + c.cda * .62 * v * v / c.mass + depth * (2.2 + av * .9);
+    const down = G * slope / Math.sqrt(1 + slope * slope) * Math.min(1, n * 1.5);
+    let hold = (brake * grip * .95) + roll * G * n * (1 + av * .035) + c.cda * .62 * v * v / c.mass + depth * (2.2 + av * .9);
+    hold += Math.min(3, this.scrape * 25);
+    // Low range is gentle: it pulls as hard as the ground needs but gathers speed slowly, and holds you back off the gas.
+    if (this.low) { if (gas) { const d = rev ? -1 : 1, need = down * d + hold + 2.4; F = d * Math.min(F * d, Math.max(need, 0)); } else if (av > 1) hold += 3.4 * n; }
+    const acc = F - down;
     let nv = v + acc * dt; const drop = hold * dt;
     nv = Math.abs(nv) < drop ? 0 : nv - Math.sign(nv) * drop;
 

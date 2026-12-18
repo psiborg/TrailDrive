@@ -1,8 +1,8 @@
 // Offline cache. Bump the number in js/version.js whenever any file below changes.
 importScripts('js/version.js');
 const VERSION = `trail-drive-${self.APP_VERSION}`;
-const FILES = ['./', 'index.html', 'manifest.json', 'css/app.css', 'data/rigs.json', 'data/stages.json',
-  ...['version', 'main', 'math', 'track', 'vehicle', 'world', 'scores', 'gl', 'terrain', 'models', 'render', 'cockpit', 'audio', 'input', 'ui'].map(f => `js/${f}.js`),
+const FILES = ['./', 'index.html', 'manifest.json', 'css/app.css', 'data/rigs.json', 'data/stages.json', 'data/training.json',
+  ...['version', 'main', 'math', 'track', 'vehicle', 'world', 'scores', 'training', 'gl', 'terrain', 'models', 'render', 'cockpit', 'audio', 'input', 'ui'].map(f => `js/${f}.js`),
   ...['500-normal', '600-normal', '800-italic'].map(f => `libs/fonts/barlow-condensed-latin-${f}.woff2`),
   'icons/icon-192.png', 'icons/icon-512.png'];
 
