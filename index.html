@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trail Drive</title>
+<meta name="claude:search" content="Trail Drive is a 3D off-road driving game with a cockpit view in the spirit of late-80s test-drive games. Pick one of three 4x4s and race five mountain trails against the clock through mud, river fords, boulders and cliff roads, dodging oncoming trucks and speed-checking park rangers. Retro VGA and EGA looks, keyboard, touch and gamepad controls.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b1f1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-screen="load">
+<div id="stage"><canvas id="view" aria-label="Driving view"></canvas>
+  <div id="hud" aria-live="off">
+    <div class="clock"><b id="h-time">0:00.0</b><span id="h-pen"></span></div>
+    <div class="prog"><i id="h-bar"></i><em id="h-chase"></em></div>
+    <div class="right"><b id="h-left"></b><span id="h-tows"></span></div>
+    <div class="cond"><i id="h-cond"></i></div>
+    <div class="score"><b id="h-score">0</b><span id="h-pop"></span></div>
+    <div id="h-speed"><b></b><span></span></div>
+    <p id="h-msg" role="status"></p>
+  </div>
+</div>
+
+<div id="touch" aria-hidden="true">
+  <div id="t-steer"><i></i></div>
+  <div class="mid"><button data-k="low" id="t-low">4HI</button><button data-k="down" class="man">−</button><button data-k="up" class="man">+</button><button data-k="cam">View</button><button data-k="tow">Tow</button><button data-k="pause">Pause</button></div>
+  <div class="pedals"><button data-k="brake">Brake</button><button data-k="gas">Gas</button></div>
+</div>
+
+<main id="menus">
+  <section id="s-load" class="screen"><h1>Trail Drive</h1><p id="load-msg">Grading the trail…</p></section>
+
+  <section id="s-title" class="screen">
+    <h1>Trail Drive</h1>
+    <p class="lead">Three 4x4s, five trails, one clock. Bring it back in one piece.</p>
+    <nav><button class="go" data-go="garage">Choose your rig</button><button data-go="scores">High scores</button><button data-go="help">How to drive</button><button data-go="opts">Options</button><button id="install" hidden>Install</button></nav>
+  </section>
+
+  <section id="s-garage" class="screen side">
+    <header><button data-go="title" class="back">Back</button><div class="pager"><button id="g-prev" aria-label="Previous rig">‹</button><span id="g-count"></span><button id="g-next" aria-label="Next rig">›</button></div></header>
+    <div><h2 id="g-name"></h2><p id="g-class"></p></div>
+    <p id="g-blurb"></p>
+    <dl id="g-spec"></dl>
+    <div id="g-bars"></div>
+    <div id="g-paint" role="group" aria-label="Paint"></div>
+    <button class="go" data-go="trails">Take it out</button>
+  </section>
+
+  <section id="s-trails" class="screen side">
+    <header><button data-go="garage" class="back">Back</button></header>
+    <h2>Pick a trail</h2>
+    <button class="go" id="full-run">Full run, all five trails</button>
+    <div id="trail-list"></div>
+  </section>
+
+  <section id="s-help" class="screen side">
+    <header><button data-go="back" class="back">Back</button></header>
+    <h2>How to drive</h2>
+    <table><tbody>
+      <tr><th>Steer</th><td><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></td></tr>
+      <tr><th>Gas, brake</th><td><kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>S</kbd>. Hold brake when stopped to reverse.</td></tr>
+      <tr><th>Low range</th><td><kbd>L</kbd> or <kbd>Space</kbd></td></tr>
+      <tr><th>Shift (manual)</th><td><kbd>E</kbd> up, <kbd>Q</kbd> down</td></tr>
+      <tr><th>View, wipers</th><td><kbd>C</kbd>, <kbd>V</kbd></td></tr>
+      <tr><th>Call a tow</th><td><kbd>R</kbd>, costs 10 seconds and one tow</td></tr>
+      <tr><th>Pause, mute</th><td><kbd>P</kbd>, <kbd>M</kbd></td></tr>
+    </tbody></table>
+    <p>On a phone, drag the left pad to steer and use the pedals on the right. Gamepads work too.</p>
+    <h3>Scoring</h3>
+    <table><tbody>
+      <tr><th>Distance</th><td>1 per metre, even if you wreck</td></tr>
+      <tr><th>Time</th><td>100 for each second inside the bronze time</td></tr>
+      <tr><th>Air</th><td>500 per second, if you land on the trail</td></tr>
+      <tr><th>Near miss</th><td>250 for skimming past traffic</td></tr>
+      <tr><th>Rangers</th><td>300 for passing under the limit, 1,000 for losing one</td></tr>
+      <tr><th>At camp</th><td>20 per 1% condition, and 1,000 for using no tows</td></tr>
+    </tbody></table>
+    <h3>Tips</h3>
+    <ul>
+      <li>Low range digs you out of mud and sand, but tops out near 40 km/h.</li>
+      <li>Lift before a crest. Land straight, or you will roll it.</li>
+      <li>Boulders above bumper height end the run. Smaller ones you can straddle.</li>
+      <li>When the radar detector lights up, get under 50 km/h before you pass the ranger. If not, outrun him or take a 20 second ticket.</li>
+    </ul>
+  </section>
+
+  <section id="s-scores" class="screen side">
+    <header><button data-go="back" class="back">Back</button><button id="s-clear"></button></header>
+    <h2>High scores</h2>
+    <div id="s-tabs" role="group" aria-label="Table"></div>
+    <table><tbody id="s-table"></tbody></table>
+    <p class="note">Saved in this browser only.</p>
+  </section>
+
+  <section id="s-opts" class="screen side">
+    <header><button data-go="back" class="back">Back</button></header>
+    <h2>Options</h2>
+    <div id="opts"></div>
+  </section>
+
+  <section id="s-pause" class="screen card"><h2>Paused</h2><nav><button class="go" data-act="resume">Keep driving</button><button data-act="restart">Restart trail</button><button data-go="help">How to drive</button><button data-go="opts">Options</button><button data-act="quit">Quit to title</button></nav></section>
+
+  <section id="s-camp" class="screen card"><h2 id="c-title"></h2><p id="c-quip"></p>
+    <form id="c-entry" hidden onsubmit="return false"><label for="c-who" id="c-place"></label><input id="c-who" maxlength="3" placeholder="AAA" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your initials"></form>
+    <p class="big"><b id="c-score"></b><span id="c-unit"></span></p><dl id="c-points"></dl><dl id="c-stats"></dl><nav id="c-nav"></nav></section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

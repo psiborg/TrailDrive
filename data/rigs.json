@@ -1,0 +1,14 @@
+[
+ {"id":"badlander","name":"Badlander","klass":"Open-top trail rig","blurb":"Short, light and nimble. Turns tightest, crawls over rocks, gets shoved around by everything bigger.",
+  "price":"$48,900","engine":"3.5 L V6","hp":280,"torque":370,"mass":1800,"gears":[3.9,2.35,1.55,1.18,0.9],"final":3.95,"low":2.7,"redline":6200,
+  "wheelR":0.43,"base":2.45,"track":1.6,"clear":0.30,"travel":0.34,"stiff":8.6,"damp":0.42,"grip":1.0,"steer":0.62,"cda":1.25,"ford":0.75,"tough":1.0,"eye":[-0.38,1.28,-0.15],
+  "colors":["#d9581e","#e0b32a","#3f6f8f","#8a2430"],"dash":{"base":"#2b2a28","trim":"#8f8a80","lit":"#ffb347"}},
+ {"id":"colossus","name":"Colossus","klass":"Wide-track heavyweight","blurb":"Three tonnes on giant tyres. Wades deepest and shrugs off hits, but fills the whole trail and brakes late.",
+  "price":"$104,500","engine":"6.4 L V8","hp":400,"torque":660,"mass":3050,"gears":[3.9,2.3,1.5,1.1,0.82],"final":4.1,"low":2.8,"redline":5400,
+  "wheelR":0.50,"base":3.15,"track":1.95,"clear":0.41,"travel":0.36,"stiff":8.0,"damp":0.45,"grip":0.95,"steer":0.54,"cda":2.1,"ford":1.1,"tough":0.5,"eye":[-0.5,1.42,0.0],
+  "colors":["#b59a5b","#59663f","#c9c6bb","#22262a"],"dash":{"base":"#33372c","trim":"#7d8268","lit":"#9be15d"}},
+ {"id":"regent","name":"Regent","klass":"Luxury V8 tourer","blurb":"Air springs, walnut and a lot of power. Fastest in the open and smoothest over ruts, dear to bend.",
+  "price":"$139,000","engine":"4.6 L twin-turbo V8","hp":460,"torque":620,"mass":2320,"gears":[3.7,2.25,1.52,1.12,0.84],"final":3.7,"low":2.5,"redline":6400,
+  "wheelR":0.42,"base":2.9,"track":1.72,"clear":0.27,"travel":0.30,"stiff":7.4,"damp":0.6,"grip":1.06,"steer":0.56,"cda":1.35,"ford":0.85,"tough":1.35,"eye":[-0.42,1.36,-0.05],
+  "colors":["#1f4a3a","#20304f","#ded8c8","#5b1d25"],"dash":{"base":"#5a3a22","trim":"#d8c7a3","lit":"#e8f0ff"}}
+]

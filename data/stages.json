@@ -1,0 +1,17 @@
+[
+ {"id":"pine-ridge","name":"Pine Ridge","note":"Logging track. Dry dirt, light traffic.","length":1900,"seed":11,"twist":0.85,"grade":0.09,"climb":0.035,"wall":24,"drop":34,"width":4.6,"hills":16,"mu":0.80,"par":130,"traffic":5,"trap":1,
+  "feat":{"whoops":2,"rocks":2,"crest":2,"mud":1,"ford":1},"props":{"pine":1.5,"bush":0.7,"rock":0.25},"weather":"none","night":0,
+  "pal":{"top":"#2f6fb5","hor":"#cfe3e6","sun":"#fff0cf","ga":"#5f7f3a","gb":"#7d8f45","rock":"#8a8078","trail":"#a97c4f","rut":"#7c5836","mtn":"#5f7f94","cloud":"#ffffff"},"sunDir":[0.5,0.62,0.35]},
+ {"id":"red-mesa","name":"Red Mesa","note":"Canyon shelf road. Loose sand, long jumps.","length":2200,"seed":29,"twist":0.8,"grade":0.10,"climb":0.02,"wall":34,"drop":52,"width":4.5,"hills":14,"mu":0.72,"par":150,"traffic":6,"trap":2,
+  "feat":{"whoops":3,"rocks":3,"crest":4,"sand":3},"props":{"cactus":0.45,"bush":0.5,"rock":0.6},"weather":"dust","night":0,
+  "pal":{"top":"#3d7fc2","hor":"#f4d9ae","sun":"#ffe2a8","ga":"#c9793f","gb":"#d99450","rock":"#b24f2c","trail":"#e0ab6c","rut":"#b67a45","mtn":"#b5603f","cloud":"#fff1dc"},"sunDir":[-0.55,0.5,0.3]},
+ {"id":"blackwater","name":"Blackwater","note":"Rainforest. Deep mud and river crossings: use low range.","length":2100,"seed":47,"twist":0.95,"grade":0.06,"climb":0.0,"wall":14,"drop":16,"width":4.4,"hills":9,"mu":0.62,"par":175,"traffic":4,"trap":1,
+  "feat":{"mud":5,"ford":4,"rocks":2,"whoops":1},"props":{"jungle":1.4,"bush":1.4,"rock":0.2},"weather":"rain","night":0.25,
+  "pal":{"top":"#51646b","hor":"#a9b8b0","sun":"#cfd8cc","ga":"#35562f","gb":"#48693a","rock":"#5b5f55","trail":"#6f5638","rut":"#3f2f1e","mtn":"#4c6763","cloud":"#8d9a98"},"sunDir":[0.2,0.8,0.4]},
+ {"id":"high-pass","name":"High Pass","note":"Snow over ice. No guardrail, a very long way down.","length":2200,"seed":63,"twist":0.9,"grade":0.11,"climb":0.06,"wall":40,"drop":80,"width":4.4,"hills":26,"mu":0.52,"par":175,"traffic":4,"trap":1,
+  "feat":{"ice":4,"rocks":2,"crest":2,"whoops":2},"props":{"snowpine":0.7,"rock":0.5},"weather":"snow","night":0,
+  "pal":{"top":"#4a86c5","hor":"#e6eef5","sun":"#ffffff","ga":"#e9f0f6","gb":"#d3e0ec","rock":"#6d7480","trail":"#c3cdd6","rut":"#94a0ac","mtn":"#9fb6cc","cloud":"#ffffff"},"sunDir":[-0.4,0.45,0.5]},
+ {"id":"cinder-cone","name":"Cinder Cone","note":"Night run down a live volcano. Everything at once.","length":2500,"seed":85,"twist":1.0,"grade":0.12,"climb":-0.03,"wall":34,"drop":60,"width":4.3,"hills":18,"mu":0.68,"par":200,"traffic":7,"trap":2,
+  "feat":{"rocks":4,"crest":3,"sand":2,"whoops":3,"mud":1,"ford":1},"props":{"stump":0.6,"rock":0.8},"weather":"ash","night":1,
+  "pal":{"top":"#0c0d1c","hor":"#8c3321","sun":"#ff8a4a","ga":"#37323a","gb":"#453c42","rock":"#2b2830","trail":"#6a5a58","rut":"#443a3c","mtn":"#1c1420","cloud":"#5b2a2a"},"sunDir":[0.3,0.22,0.9]}
+]
